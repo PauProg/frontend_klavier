@@ -66,12 +66,14 @@ frontend/
 │   │   └── home/           # secciones exclusivas de la Home
 │   ├── context/            # auth, carrito, preferencias... (pendiente)
 │   ├── hooks/              # hooks reutilizables
+│   ├── layouts/
+│   │   └── MainLayout.jsx  # layout con Header, Footer y Outlet
 │   ├── motion/             # registro de GSAP y utilidades de animación
 │   ├── pages/              # vistas por ruta
 │   ├── utils/              # formateadores y helpers
-│   ├── App.jsx             # layout con Header, Footer y Outlet
+│   ├── App.jsx             # rutas
 │   ├── index.css           # Tailwind y estilos base
-│   └── main.jsx            # BrowserRouter y rutas
+│   └── main.jsx            # montaje y proveedores
 ├── docs/adrs/              # decisiones arquitectónicas
 ├── .env.example
 ├── package.json

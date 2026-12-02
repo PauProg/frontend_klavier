@@ -70,7 +70,7 @@ Playwright complementa la verificación manual, pero no sustituye las pruebas co
 | `/register` | `Register` | Formulario de registro (maqueta). |
 | `*` | `NotFound` | Página 404 con enlace al inicio. |
 
-Las rutas se declaran en `src/main.jsx` con `BrowserRouter` y `Routes`. `App.jsx` es el layout compartido (`Header`, `main` con `Outlet`, `Footer`).
+`src/main.jsx` monta la aplicación y sus proveedores dentro de `BrowserRouter`. `App.jsx` declara las rutas y `layouts/MainLayout.jsx` es el layout compartido (`Header`, `main` con `Outlet`, `Footer`).
 
 ## Estructura
 
@@ -86,12 +86,14 @@ frontend/
 │   ├── components/         # Header, Footer, tarjetas, campos de formulario
 │   │   └── home/           # secciones de la Home (hero, manifiesto, pilares...)
 │   ├── hooks/              # useProducts, usePiano
+│   ├── layouts/
+│   │   └── MainLayout.jsx  # layout compartido
 │   ├── motion/             # registro de GSAP y ScrollTrigger
 │   ├── pages/              # Home, Login, Register, NotFound
 │   ├── utils/              # formateadores (precio, año) y modelo de notas
-│   ├── App.jsx             # layout compartido
+│   ├── App.jsx             # rutas
 │   ├── index.css           # Tailwind, tokens y estilos base
-│   └── main.jsx            # BrowserRouter y rutas
+│   └── main.jsx            # montaje y proveedores
 ├── .env.example
 ├── vite.config.js
 └── package.json
