@@ -75,6 +75,37 @@
 }
 
 @layer components {
+  .cart-add-background {
+    position: absolute;
+    inset: 0;
+    background: var(--color-ink);
+    opacity: 0;
+  }
+
+  .cart-add-label {
+    position: relative;
+  }
+
+  .cart-add-button:not(:disabled):focus-visible .cart-add-background {
+    opacity: 1;
+  }
+
+  .cart-add-button:not(:disabled):focus-visible .cart-add-label,
+  .cart-add-button[data-cart-contracting] .cart-add-label,
+  .cart-add-button[data-cart-recovering] .cart-add-label {
+    color: var(--color-paper);
+  }
+
+  @media (hover: hover) {
+    .cart-add-button:not(:disabled):hover .cart-add-background {
+      opacity: 1;
+    }
+
+    .cart-add-button:not(:disabled):hover .cart-add-label {
+      color: var(--color-paper);
+    }
+  }
+
   /* Geometría del teclado: todo sale de tokens, nada calculado en JS. */
   .keyboard-track {
     min-width: calc(var(--white-count) * var(--key-min-width));

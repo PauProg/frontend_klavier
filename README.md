@@ -125,6 +125,10 @@ La Home consume `GET /api/products`. La respuesta esperada es:
 
 ## Estado actual
 
+El carrito está disponible solo en Inicio y conserva los productos en memoria al navegar, pero se vacía al recargar. Las cantidades respetan el stock local conocido; no incluye proceso de compra. El panel respeta la preferencia de movimiento reducido.
+
+Al añadir un producto válido, el carrito y el stock se actualizan de inmediato. Desde el punto pulsado (o el centro con teclado), el fondo se contrae y una corchea vuela hasta el icono: el contador y su anuncio se actualizan a la llegada. Al desplazar la página, el recorrido continúa hasta la posición actual del carrito y el contador espera la llegada. Al abrir o editar el carrito, navegar o redimensionar la página, o si falta el destino, se cancelan los efectos y se muestra el total real. Con movimiento reducido se omite la animación y se anuncia el total inmediatamente.
+
 La base del frontend está terminada y la Home funciona con la API real. **Login y Register son maquetas**: validan los campos en cliente, pero no autentican ni llaman a la API.
 
 La interfaz sigue la dirección visual **«Lacquer»**: papel marfil, negro laca, rojo fieltro como único acento, esquinas rectas y tipografía del sistema. La Home incorpora animaciones de scroll con GSAP (entrada del hero, teclado que se hunde, manifiesto pinneado por palabras, pilares, grid de productos y cierre); todas se desactivan con `prefers-reduced-motion: reduce`.
@@ -139,6 +143,8 @@ licencia.
 Consulta el [ADR 001](./docs/adrs/0001-frontend-foundation.md) para la base técnica y el [ADR 002](./docs/adrs/0002-visual-direction-and-motion.md) para la dirección visual y la decisión de usar GSAP.
 
 ## Créditos
+
+El icono del carrito procede de [Boxicons](https://github.com/atisawd/boxicons), de Aniket Suvarna, bajo licencia MIT. La [licencia completa](./public/licenses/boxicons.txt) se distribuye con el proyecto.
 
 Las muestras de piano son de **VSCO 2 Community Edition**, de Versilian Studios LLC (grabadas por
 Sam Gossner y Simon Dalzell), distribuidas bajo **CC0 1.0**. Se descargaron desde el repositorio

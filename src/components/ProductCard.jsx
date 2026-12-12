@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Keyboard from './Keyboard.jsx'
 import { formatPrice, formatYear } from '../utils/format.js'
+import { useCart } from '../context/CartContext.jsx'
 
 function ProductImageFallback() {
   return (
@@ -17,6 +18,8 @@ function ProductImageFallback() {
 
 export default function ProductCard({ product }) {
   const [imageFailed, setImageFailed] = useState(false)
+  const { items, addItem } = useCart()
+  const backgroundRef = useRef(null)
 
   const image = Array.isArray(product.images) ? product.images.find(Boolean) : null
   const brand = product.brand || 'Klavier'
@@ -24,6 +27,12 @@ export default function ProductCard({ product }) {
   const year = formatYear(product.manufacturingYear)
   const stock = Number(product.currentStock)
   const available = Number.isFinite(stock) && stock > 0
+  const id = product._id || product.id
+  const price = Number(product.price)
+  const valid = Boolean(id) && Number.isFinite(price) && price >= 0
+  const maxStock = Number.isFinite(stock) ? Math.max(0, Math.floor(stock)) : 0
+  const quantity = items.find((item) => item.id === String(id))?.quantity || 0
+  const atLimit = maxStock > 0 && quantity >= maxStock
 
   const availability = !available ? 'Sin stock' : stock <= 2 ? 'Últimas' : 'Disponible'
 
@@ -78,6 +87,21 @@ export default function ProductCard({ product }) {
           Año {year}
         </p>
       </div>
+      <button
+        type="button"
+        disabled={!valid || !maxStock || atLimit}
+        onClick={(event) => {
+          addItem(product, {
+            button: event.currentTarget, background: backgroundRef.current,
+            clientX: event.clientX, clientY: event.clientY, keyboard: event.detail === 0,
+          })
+        }}
+        className="cart-add-button relative mt-4 border border-ink px-4 py-3 text-left text-sm text-ink disabled:cursor-not-allowed disabled:border-line disabled:text-ink-mute"
+      >
+        <span ref={backgroundRef} className="cart-add-background" aria-hidden="true" />
+        <span className="cart-add-label">{atLimit ? 'Límite de stock' : 'Añadir al carrito'}</span>
+      </button>
+      {!valid ? <p className="mt-2 text-sm text-ink-mute">Producto no disponible para añadir.</p> : null}
     </article>
   )
 }

@@ -6,6 +6,7 @@ import Manifesto from '../components/home/Manifesto.jsx'
 import Pillars from '../components/home/Pillars.jsx'
 import useProducts from '../hooks/useProducts.js'
 import { ScrollTrigger } from '../motion/gsap.js'
+import CartPanel from '../components/CartPanel.jsx'
 
 export default function Home() {
   const { products, loading, error, reload } = useProducts()
@@ -31,6 +32,7 @@ export default function Home() {
         onRetry={reload}
       />
       <ClosingCta />
+      <CartPanel />
     </>
   )
 }
